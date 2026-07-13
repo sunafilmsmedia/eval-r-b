@@ -92,7 +92,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
-            className="absolute inset-0 -z-10"
+            className="absolute inset-0 z-0"
           >
             <HeroBackground />
           </motion.div>
@@ -101,7 +101,7 @@ export default function Home() {
 
       <AnimatePresence mode="wait">
         {stage === "hero" && (
-          <motion.div key="hero" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
+          <motion.div key="hero" className="relative z-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
             <Hero onStart={() => setStage("form")} />
           </motion.div>
         )}

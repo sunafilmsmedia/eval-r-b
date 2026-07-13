@@ -132,9 +132,9 @@ body {
   opacity: 0.5;
 }
 
-/* Carte fond non-interactive — texture grise discrète sur fond clair */
+/* Carte fond non-interactive — carte de Sherbrooke en gris, rues visibles */
 .map-mono {
-  filter: grayscale(1) brightness(1.02) contrast(0.92) opacity(0.35);
+  filter: grayscale(1) contrast(1.04) brightness(1.0) opacity(0.6);
 }
 
 .map-no-interaction {
