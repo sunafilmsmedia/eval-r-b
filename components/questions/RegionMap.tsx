@@ -13,7 +13,7 @@ interface Props {
 export default function RegionMap({ value, onChange }: Props) {
   return (
     <div className="space-y-3">
-      <div className="relative w-full h-[440px] sm:h-[500px] rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_80px_-30px_rgba(20,36,95,0.6)]">
+      <div className="relative w-full h-[440px] sm:h-[500px] rounded-2xl overflow-hidden border border-[var(--color-slate-accent)]/15 shadow-[0_30px_80px_-30px_rgba(48,51,66,0.35)]">
         <Inner value={value} onChange={onChange} />
       </div>
       <p className="text-xs text-slate-500 text-center">

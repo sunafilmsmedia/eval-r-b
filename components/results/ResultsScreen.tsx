@@ -18,19 +18,19 @@ interface Props {
 const VERDICT_BADGE: Record<Verdict, { label: string; color: string; bg: string; ring: string }> = {
   favorable: {
     label: "Moment idéal",
-    color: "text-emerald-300",
+    color: "text-emerald-600",
     bg: "bg-emerald-500/10",
     ring: "ring-emerald-500/30",
   },
   moyen: {
     label: "Prêt à vendre",
-    color: "text-amber-300",
+    color: "text-amber-600",
     bg: "bg-amber-500/10",
     ring: "ring-amber-500/30",
   },
   defavorable: {
     label: "Pas encore prêt",
-    color: "text-rose-300",
+    color: "text-rose-600",
     bg: "bg-rose-500/10",
     ring: "ring-rose-500/30",
   },
@@ -309,14 +309,14 @@ function ConfirmationBlock({
       className={`
         mt-12 rounded-3xl p-6 sm:p-8
         ${stored
-          ? "bg-gradient-to-br from-emerald-500/15 to-[var(--color-brand-900)]/30 border border-emerald-400/30"
+          ? "bg-gradient-to-br from-emerald-400/20 to-emerald-200/10 border border-emerald-500/30"
           : "bg-gradient-to-br from-[var(--color-gold)]/10 to-transparent border border-[var(--color-gold)]/30"}
       `}
     >
       {stored ? (
         <>
           <div className="flex items-center gap-2 mb-2">
-            <svg className="w-5 h-5 text-emerald-300" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-5 h-5 text-emerald-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M3 7L10 3L17 7M3 7V15A2 2 0 0 0 5 17H15A2 2 0 0 0 17 15V7M3 7L10 11L17 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <p className="font-serif text-xl sm:text-2xl text-[var(--color-brand-100)]">
@@ -379,7 +379,7 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
       <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-[var(--color-gold)]/10 blur-3xl" />
 
       <div className="relative">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--color-brand-200)]/80">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-white/65">
           Score d&apos;opportunité
         </p>
         <div className="flex items-baseline gap-2 mt-3">
@@ -391,7 +391,7 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
           >
             {score}
           </motion.span>
-          <span className="font-serif text-2xl text-[var(--color-brand-200)]">/100</span>
+          <span className="font-serif text-2xl text-white/55">/100</span>
         </div>
 
         <div className="mt-6 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
@@ -412,7 +412,7 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
           />
         </div>
 
-        <p className="mt-4 text-sm text-[var(--color-brand-200)]/80">
+        <p className="mt-4 text-sm text-white/70">
           {verdict === "favorable"
             ? "Les conditions sont parfaitement alignées."
             : verdict === "moyen"

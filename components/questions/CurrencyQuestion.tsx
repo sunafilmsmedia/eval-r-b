@@ -42,8 +42,8 @@ export default function CurrencyQuestion({
           }}
           placeholder={placeholder}
           className="
-            flex-1 font-serif text-4xl sm:text-5xl text-white bg-transparent
-            placeholder:text-white/20 focus:outline-none w-full
+            flex-1 font-serif text-4xl sm:text-5xl text-[var(--color-brand-100)] bg-transparent
+            placeholder:text-slate-400/50 focus:outline-none w-full
             tracking-wide
           "
         />

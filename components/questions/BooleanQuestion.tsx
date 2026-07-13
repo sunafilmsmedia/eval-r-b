@@ -30,8 +30,8 @@ export default function BooleanQuestion({ value, onChange }: Props) {
               transition-all duration-200
               ${
                 selected
-                  ? "bg-gradient-to-br from-[var(--color-brand-600)]/30 to-[var(--color-brand-800)]/30 border border-[var(--color-brand-400)]/60 text-white shadow-[0_0_0_3px_rgba(58,109,255,0.12)]"
-                  : "glass-card text-[var(--color-brand-100)] hover:border-white/20 hover:bg-white/[0.06]"
+                  ? "bg-gradient-to-br from-[var(--color-brand-500)] to-[var(--color-brand-700)] border border-[var(--color-brand-400)] text-white shadow-[0_12px_30px_-10px_rgba(48,51,66,0.5)]"
+                  : "glass-card text-[var(--color-brand-100)] hover:border-[var(--color-slate-accent)]/20 hover:bg-white/70"
               }
             `}
           >

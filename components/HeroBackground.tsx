@@ -31,19 +31,19 @@ export default function HeroBackground() {
         </MapContainer>
       </div>
 
-      {/* Voile blanc dégradé pour lisibilité */}
+      {/* Voile gris dégradé pour fondre la carte dans le fond clair */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 30%, rgba(8, 14, 38, 0.35) 0%, rgba(5, 11, 28, 0.85) 60%, rgba(4, 8, 24, 0.97) 100%)",
+            "radial-gradient(ellipse at 50% 30%, rgba(232,233,235,0.35) 0%, rgba(222,223,225,0.85) 60%, rgba(212,213,217,0.97) 100%)",
         }}
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%)",
+            "linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 45%, rgba(212,213,217,0.6) 100%)",
         }}
       />
     </div>

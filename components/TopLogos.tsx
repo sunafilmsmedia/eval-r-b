@@ -16,8 +16,8 @@ export default function TopLogos() {
         <Image
           src="/logo-roux-bachand.png"
           alt="Roux et Bachand"
-          width={2716}
-          height={412}
+          width={750}
+          height={194}
           priority
           className="h-7 sm:h-9 w-auto"
         />
@@ -33,8 +33,8 @@ export default function TopLogos() {
         <Image
           src="/logo-exp.png"
           alt="eXp Realty"
-          width={957}
-          height={259}
+          width={1414}
+          height={903}
           priority
           className="h-7 sm:h-9 w-auto"
         />

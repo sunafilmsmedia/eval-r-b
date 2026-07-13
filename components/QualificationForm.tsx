@@ -163,7 +163,7 @@ export default function QualificationForm({ onComplete, onNoSell, onExit }: Prop
       </div>
 
       {/* Footer controls */}
-      <footer className="mt-8 sm:mt-10 pt-6 border-t border-white/5">
+      <footer className="mt-8 sm:mt-10 pt-6 border-t border-[var(--color-slate-accent)]/10">
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
@@ -208,9 +208,9 @@ export default function QualificationForm({ onComplete, onNoSell, onExit }: Prop
               className="
                 inline-flex items-center gap-2
                 px-6 py-2.5 rounded-full text-sm font-medium
-                bg-white/[0.06] border border-white/10
+                bg-white/60 border border-[var(--color-slate-accent)]/15
                 text-[var(--color-brand-100)]
-                hover:bg-white/[0.10] hover:border-white/20
+                hover:bg-white/85 hover:border-[var(--color-slate-accent)]/25
                 disabled:opacity-40 disabled:cursor-not-allowed
                 transition-all
               "

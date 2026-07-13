@@ -10,28 +10,37 @@
   --color-ink-800: #111a35;
   --color-ink-700: #1a2447;
 
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dbe7ff;
-  --color-brand-200: #b7cdff;
-  --color-brand-300: #8aaeff;
-  --color-brand-400: #5e8cff;
-  --color-brand-500: #3a6dff;
-  --color-brand-600: #2750e0;
-  --color-brand-700: #1d3eb3;
-  --color-brand-800: #182f87;
-  --color-brand-900: #14245f;
+  /* Thème clair Roux et Bachand — ramp ardoise/bleu (#303342, #757283).
+     Nombres bas = texte foncé lisible sur fond gris ; nombres hauts =
+     remplissages de boutons/cartes foncés. */
+  --color-brand-50: #eef0f4;
+  --color-brand-100: #2b2e3b;
+  --color-brand-200: #3c3f4f;
+  --color-brand-300: #5a5e70;
+  --color-brand-400: #454a5f;
+  --color-brand-500: #303342;
+  --color-brand-600: #292c39;
+  --color-brand-700: #202330;
+  --color-brand-800: #191b25;
+  --color-brand-900: #111219;
 
-  --color-gold: #c9a96e;
-  --color-gold-soft: #e0c89a;
+  --color-gold: #757283;
+  --color-gold-soft: #8f8c9c;
 
   /* Accents de marque Roux et Bachand (brief client) */
   --color-slate-accent: #303342;
   --color-slate-soft: #757283;
+
+  /* Textes secondaires assombris pour rester lisibles sur fond gris clair */
+  --color-slate-300: #4c5061;
+  --color-slate-400: #5b5f70;
+  --color-slate-500: #6b6f7e;
+  --color-slate-600: #474b5a;
 }
 
 html, body {
-  background: linear-gradient(180deg, #04081a 0%, #060d22 50%, #050b1c 100%);
-  color: #cfd9ff;
+  background: linear-gradient(180deg, #e8e9eb 0%, #dedfe1 45%, #d4d5d9 100%);
+  color: #303342;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -42,15 +51,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Glassmorphism utility */
+/* Surface claire givrée (thème gris Roux et Bachand) */
 @utility glass-card {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(48, 51, 66, 0.1);
   box-shadow:
-    0 20px 60px -20px rgba(8, 16, 48, 0.6),
-    0 0 0 1px rgba(58, 109, 255, 0.04) inset;
+    0 24px 60px -28px rgba(48, 51, 66, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.7) inset;
 }
 
 @utility glass-card-light {
@@ -75,12 +84,12 @@ body {
 .ai-shimmer {
   background-image: linear-gradient(
     90deg,
-    #8aaeff 0%,
-    #c9a96e 18%,
-    #b7a6ff 36%,
-    #8aaeff 54%,
-    #f2b9d5 72%,
-    #8aaeff 100%
+    #303342 0%,
+    #3a6dff 22%,
+    #7a5bd6 44%,
+    #303342 62%,
+    #3a6dff 82%,
+    #303342 100%
   );
   background-size: 200% auto;
   background-clip: text;
@@ -92,12 +101,12 @@ body {
 .ai-shimmer-fast {
   background-image: linear-gradient(
     90deg,
-    #8aaeff 0%,
-    #c9a96e 18%,
-    #b7a6ff 36%,
-    #8aaeff 54%,
-    #f2b9d5 72%,
-    #8aaeff 100%
+    #303342 0%,
+    #3a6dff 22%,
+    #7a5bd6 44%,
+    #303342 62%,
+    #3a6dff 82%,
+    #303342 100%
   );
   background-size: 200% auto;
   background-clip: text;
@@ -123,9 +132,9 @@ body {
   opacity: 0.5;
 }
 
-/* Carte fond non-interactive */
+/* Carte fond non-interactive — texture grise discrète sur fond clair */
 .map-mono {
-  filter: grayscale(1) brightness(1.05) sepia(1) saturate(5) hue-rotate(180deg) opacity(0.65);
+  filter: grayscale(1) brightness(1.02) contrast(0.92) opacity(0.35);
 }
 
 .map-no-interaction {
@@ -138,21 +147,21 @@ body {
   font-family: var(--font-sans);
 }
 .leaflet-control-attribution {
-  background: rgba(10, 18, 38, 0.6) !important;
-  color: rgba(207, 217, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+  color: rgba(48, 51, 66, 0.5) !important;
   font-size: 10px !important;
   padding: 2px 6px !important;
   border-radius: 4px;
 }
 .leaflet-control-attribution a {
-  color: rgba(138, 174, 255, 0.7) !important;
+  color: rgba(48, 51, 66, 0.75) !important;
 }
 
 /* Étiquettes (tooltips) Leaflet sur la carte régions */
 .region-label {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid rgba(58, 109, 255, 0.25) !important;
-  color: #14245f !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  border: 1px solid rgba(48, 51, 66, 0.25) !important;
+  color: #303342 !important;
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 12px;
@@ -168,10 +177,10 @@ body {
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(58, 109, 255, 0.2);
+  background: rgba(48, 51, 66, 0.25);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(58, 109, 255, 0.35); }
+::-webkit-scrollbar-thumb:hover { background: rgba(48, 51, 66, 0.4); }
 
 /* Inputs sans bordures par défaut */
 input, textarea, select {

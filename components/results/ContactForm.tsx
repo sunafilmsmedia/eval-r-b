@@ -95,9 +95,9 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
       className="
         mt-12
         rounded-3xl p-6 sm:p-8
-        bg-gradient-to-br from-[var(--color-brand-700)]/25 to-[var(--color-brand-900)]/25
-        border border-[var(--color-brand-400)]/25
-        shadow-[0_30px_80px_-30px_rgba(20,36,95,0.5)]
+        bg-white/65
+        border border-[var(--color-slate-accent)]/12
+        shadow-[0_30px_80px_-30px_rgba(48,51,66,0.3)]
       "
     >
       <div className="flex items-center gap-2 mb-1">
@@ -164,7 +164,7 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
             onChange={(e) => setConsent(e.target.checked)}
             className="peer sr-only"
           />
-          <span className="block w-5 h-5 rounded-md border border-white/20 bg-white/[0.04] peer-checked:bg-[var(--color-brand-500)] peer-checked:border-[var(--color-brand-400)] transition-colors" />
+          <span className="block w-5 h-5 rounded-md border border-[var(--color-slate-accent)]/30 bg-white/70 peer-checked:bg-[var(--color-brand-500)] peer-checked:border-[var(--color-brand-400)] transition-colors" />
           <svg
             className="absolute inset-0 m-auto w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity"
             viewBox="0 0 12 12"
@@ -191,7 +191,7 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
         </span>
       </label>
 
-      {error && <p className="mt-3 text-sm text-rose-400 text-center">{error}</p>}
+      {error && <p className="mt-3 text-sm text-rose-600 text-center">{error}</p>}
 
       <button
         type="button"
@@ -270,7 +270,7 @@ function Field({ label, value, onChange, placeholder, type = "text", required, a
           placeholder={placeholder}
           className="
             w-full glass-card rounded-xl px-4 py-3
-            text-white placeholder:text-white/25
+            text-[var(--color-brand-100)] placeholder:text-slate-400/60
             focus-within:border-[var(--color-brand-400)]/60
             transition-colors
             text-base
