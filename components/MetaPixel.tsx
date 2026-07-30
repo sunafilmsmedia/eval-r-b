@@ -2,9 +2,8 @@
 
 import Script from "next/script";
 
-// À REMPLIR au déploiement Roux et Bachand. Tant que la valeur est vide,
-// le pixel ne se charge pas (aucun script Meta injecté).
-const PIXEL_ID = "";
+// Pixel Meta de Roux et Bachand. Vide = aucun script Meta injecté.
+const PIXEL_ID = "1945058732782631";
 
 declare global {
   interface Window {
