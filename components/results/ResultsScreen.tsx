@@ -333,10 +333,8 @@ function ConfirmationBlock({
               </>
             ) : (
               <>
-                Tu vas recevoir ton analyse gratuite par courriel dans les prochaines
-                minutes. Steve, Myriam ou un membre de leur équipe te joindra dans les 24
-                prochaines heures ouvrables pour confirmer les résultats et répondre à tes
-                questions.
+                Tu vas recevoir ici ton analyse complète, complètement gratuite, par
+                courriel dans les prochaines minutes.
               </>
             )}
           </p>
