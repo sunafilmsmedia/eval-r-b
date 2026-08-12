@@ -2,8 +2,8 @@
 
 import Script from "next/script";
 
-// À REMPLIR au déploiement Roux et Bachand. Vide = aucun script Clarity injecté.
-const CLARITY_PROJECT_ID = "";
+// Microsoft Clarity de Roux et Bachand. Vide = aucun script Clarity injecté.
+const CLARITY_PROJECT_ID = "y1djy7golc";
 
 export default function Clarity() {
   if (!CLARITY_PROJECT_ID) return null;
