@@ -49,7 +49,8 @@ export async function POST(req: Request) {
   }
 
   const { firstName, lastName } = splitName(name);
-  const regionName = REGIONS.find((r) => r.id === answers.region)?.name ?? "";
+  // Secteur de la liste → son nom ; sinon on garde le texte libre saisi.
+  const regionName = REGIONS.find((r) => r.id === answers.region)?.name ?? answers.region ?? "";
 
   // Payload aplati pour mapping GHL direct + données brutes en complément.
   const payload = {
