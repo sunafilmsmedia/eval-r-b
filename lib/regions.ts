@@ -1,30 +1,35 @@
 import type { Region } from "./types";
 
-export interface RegionWithLabel extends Region {
-  // Direction du tooltip Leaflet pour éviter les chevauchements
-  // entre marqueurs proches.
-  labelDir: "top" | "bottom" | "left" | "right";
-}
-
-// Tous les secteurs couverts par l'équipe Roux et Bachand (Estrie — Sherbrooke).
-export const REGIONS: RegionWithLabel[] = [
-  { id: "sherbrooke",   name: "Sherbrooke",   lat: 45.4042, lng: -71.8929, labelDir: "top" },
-  { id: "lennoxville",  name: "Lennoxville",  lat: 45.3667, lng: -71.8500, labelDir: "right" },
-  { id: "magog",        name: "Magog",        lat: 45.2668, lng: -72.1465, labelDir: "bottom" },
-  { id: "orford",       name: "Orford",       lat: 45.3190, lng: -72.2010, labelDir: "left" },
-  { id: "north-hatley", name: "North Hatley", lat: 45.2833, lng: -71.9833, labelDir: "top" },
-  { id: "waterville",   name: "Waterville",   lat: 45.2667, lng: -71.9000, labelDir: "right" },
-  { id: "compton",      name: "Compton",      lat: 45.2333, lng: -71.8333, labelDir: "bottom" },
-  { id: "coaticook",    name: "Coaticook",    lat: 45.1350, lng: -71.8020, labelDir: "bottom" },
-  { id: "ayers-cliff",  name: "Ayer's Cliff", lat: 45.1750, lng: -72.0580, labelDir: "left" },
-  { id: "windsor",      name: "Windsor",      lat: 45.5670, lng: -72.0000, labelDir: "top" },
-];
-
-// Centre approximatif pour la carte de fond (décorative).
-export const REGION_CENTER: [number, number] = [45.33, -71.98];
-
-// Bounds englobant tous les secteurs avec padding pour la carte interactive.
-export const REGION_BOUNDS: [[number, number], [number, number]] = [
-  [45.09, -72.28], // sud-ouest (englobe Coaticook et Ayer's Cliff)
-  [45.60, -71.78], // nord-est (englobe Windsor et Sherbrooke)
+// Secteurs couverts par l'équipe Roux et Bachand : Sherbrooke et ses
+// arrondissements, plus les municipalités dans un rayon d'environ 25 km.
+// Utilisé en recherche/liste (plus de carte) — aucune coordonnée requise.
+export const REGIONS: Region[] = [
+  // Sherbrooke et arrondissements
+  { id: "sherbrooke", name: "Sherbrooke (centre-ville)" },
+  { id: "fleurimont", name: "Fleurimont" },
+  { id: "lennoxville", name: "Lennoxville" },
+  { id: "rock-forest", name: "Rock Forest" },
+  { id: "deauville", name: "Deauville" },
+  { id: "saint-elie-orford", name: "Saint-Élie-d'Orford" },
+  { id: "brompton", name: "Bromptonville (Brompton)" },
+  { id: "ascot", name: "Ascot" },
+  { id: "mont-bellevue", name: "Mont-Bellevue" },
+  // Municipalités environnantes (~25 km)
+  { id: "ascot-corner", name: "Ascot Corner" },
+  { id: "stoke", name: "Stoke" },
+  { id: "saint-francois-xavier-brompton", name: "Saint-François-Xavier-de-Brompton" },
+  { id: "saint-denis-brompton", name: "Saint-Denis-de-Brompton" },
+  { id: "north-hatley", name: "North Hatley" },
+  { id: "sainte-catherine-hatley", name: "Sainte-Catherine-de-Hatley" },
+  { id: "hatley", name: "Hatley" },
+  { id: "canton-hatley", name: "Canton de Hatley" },
+  { id: "waterville", name: "Waterville" },
+  { id: "compton", name: "Compton" },
+  { id: "cookshire-eaton", name: "Cookshire-Eaton" },
+  { id: "east-angus", name: "East Angus" },
+  { id: "magog", name: "Magog" },
+  { id: "omerville", name: "Omerville" },
+  { id: "orford", name: "Orford (Canton d'Orford)" },
+  { id: "racine", name: "Racine" },
+  { id: "ayers-cliff", name: "Ayer's Cliff" },
 ];

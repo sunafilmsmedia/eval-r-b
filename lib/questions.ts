@@ -134,7 +134,7 @@ export const QUESTIONS: QuestionDef[] = [
     id: "region",
     kind: "region",
     title: "Dans quel secteur se trouve ta propriété ?",
-    subtitle: "Touche un marqueur sur la carte.",
+    subtitle: "Écris ton secteur et choisis-le dans la liste.",
   },
 ];
 

@@ -9,7 +9,7 @@ import ChoiceQuestion from "./questions/ChoiceQuestion";
 import BooleanQuestion from "./questions/BooleanQuestion";
 import NumberQuestion from "./questions/NumberQuestion";
 import CurrencyQuestion from "./questions/CurrencyQuestion";
-import RegionMap from "./questions/RegionMap";
+import RegionSearch from "./questions/RegionSearch";
 import ExistingBrokerBlocker from "./questions/ExistingBrokerBlocker";
 
 interface Props {
@@ -328,7 +328,7 @@ function QuestionRenderer({
       );
     case "region":
       return (
-        <RegionMap
+        <RegionSearch
           value={answers.region}
           onChange={(id) => onUpdate({ region: id }, true, 1100)}
         />
