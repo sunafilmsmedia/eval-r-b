@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { getVisibleQuestions, isAnswered } from "@/lib/questions";
+import { trackStep } from "@/lib/track";
 import type { Answers } from "@/lib/types";
 import ProgressBar from "./ProgressBar";
 import ChoiceQuestion from "./questions/ChoiceQuestion";
@@ -19,6 +20,35 @@ interface Props {
 }
 
 const AUTO_ADVANCE_MS = 220;
+
+// Libellé d'étape (Clarity Scanner) par question. Le secteur est volontairement
+// suivi sans valeur (peut être une saisie libre — jamais de texte en clair).
+const STEP_NAMES: Record<string, string> = {
+  propertyType: "type_propriete",
+  sellingMotivation: "motivation_vente",
+  yearsOwned: "annees_possession",
+  estimatedValue: "valeur_estimee",
+  hasChildren: "enfants",
+  childrenStatus: "statut_enfants",
+  noChildrenPlan: "plan_enfants",
+  financialProfile: "profil_financier",
+  hasContract: "courtier_existant",
+  region: "secteur",
+};
+// Champs dont la valeur est un choix prédéfini → sûr à transmettre comme "value".
+const CHOICE_FIELDS = new Set([
+  "propertyType", "sellingMotivation", "hasChildren", "childrenStatus",
+  "noChildrenPlan", "financialProfile", "hasContract",
+]);
+
+// Émet l'événement d'étape à partir de la réponse fournie (jamais de PII).
+function trackAnswer(partial: Partial<Answers>) {
+  const field = Object.keys(partial).find((k) => k in STEP_NAMES);
+  if (!field) return;
+  const raw = (partial as Record<string, unknown>)[field];
+  const value = CHOICE_FIELDS.has(field) && raw != null ? String(raw) : undefined;
+  trackStep(STEP_NAMES[field], value);
+}
 
 export default function QualificationForm({ onComplete, onNoSell, onExit }: Props) {
   const [answers, setAnswers] = useState<Answers>({});
@@ -43,13 +73,18 @@ export default function QualificationForm({ onComplete, onNoSell, onExit }: Prop
   }, [answers, onComplete]);
 
   const goNext = useCallback(() => {
+    // Étapes à avance manuelle (nombre / montant) : on suit le passage ici.
+    // Les choix à auto-avance sont déjà suivis dans updateAndMaybeAdvance.
+    if (current && !current.autoAdvance) {
+      trackStep(STEP_NAMES[current.id] ?? current.id);
+    }
     setDirection(1);
     if (isLast) {
       submit();
     } else {
       setIndex((i) => Math.min(visible.length - 1, i + 1));
     }
-  }, [isLast, submit, visible.length]);
+  }, [current, isLast, submit, visible.length]);
 
   const goPrev = useCallback(() => {
     if (autoAdvanceTimer.current) clearTimeout(autoAdvanceTimer.current);
@@ -77,6 +112,7 @@ export default function QualificationForm({ onComplete, onNoSell, onExit }: Prop
       // Court-circuit : si la personne dit qu'elle ne veut pas vendre,
       // on saute le reste du questionnaire.
       if (partial.sellingMotivation === "no_sell") {
+        trackStep("motivation_vente", "no_sell");
         if (autoAdvanceTimer.current) clearTimeout(autoAdvanceTimer.current);
         autoAdvanceTimer.current = setTimeout(() => {
           onNoSell(nextAnswers);
@@ -90,6 +126,7 @@ export default function QualificationForm({ onComplete, onNoSell, onExit }: Prop
         nextAnswers.hasContract === true && nextAnswers.wantsToSwitch !== true;
 
       if (autoAdvance && !wouldBeBlocked) {
+        trackAnswer(partial);
         if (autoAdvanceTimer.current) clearTimeout(autoAdvanceTimer.current);
         autoAdvanceTimer.current = setTimeout(() => {
           setDirection(1);

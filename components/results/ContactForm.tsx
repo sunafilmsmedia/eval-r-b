@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { trackLeadWithMatching } from "../MetaPixel";
+import { trackStep } from "@/lib/track";
 import type { Answers, Verdict } from "@/lib/types";
 
 interface Props {
@@ -22,6 +23,11 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Étape « coordonnées » : le formulaire de contact est affiché.
+  useEffect(() => {
+    trackStep("coordonnees");
+  }, []);
 
   const handleSubmit = async () => {
     setError(null);
@@ -76,6 +82,8 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
           currency: "CAD",
         }
       );
+
+      trackStep("soumis");
 
       onSubmitted({
         stored: !!data.stored,

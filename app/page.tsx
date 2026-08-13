@@ -11,6 +11,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import PreRevealScreen from "@/components/PreRevealScreen";
 import NoSellScreen from "@/components/NoSellScreen";
 import ResultsScreen from "@/components/results/ResultsScreen";
+import { trackStep } from "@/lib/track";
 import type { AnalyzeResponse, Answers } from "@/lib/types";
 
 const HeroBackground = dynamic(() => import("@/components/HeroBackground"), { ssr: false });
@@ -26,6 +27,7 @@ export default function Home() {
   const [revealChoice, setRevealChoice] = useState<"yes" | "no">("no");
 
   const handleFormComplete = async (finalAnswers: Answers) => {
+    trackStep("analyse");
     setAnswers(finalAnswers);
     setStage("loading");
     if (typeof window !== "undefined") window.scrollTo(0, 0);
@@ -51,6 +53,7 @@ export default function Home() {
       if (result) {
         setAnalyze(result);
         // On passe par l'écran de pré-révélation avant les vrais résultats
+        trackStep("pre_reveal");
         setStage("preReveal");
         if (typeof window !== "undefined") window.scrollTo(0, 0);
       } else {
@@ -60,12 +63,14 @@ export default function Home() {
   };
 
   const revealResults = (choice: "yes" | "no") => {
+    trackStep("resultats", choice === "yes" ? "avec_contact" : "sans_contact");
     setRevealChoice(choice);
     setStage("results");
     if (typeof window !== "undefined") window.scrollTo(0, 0);
   };
 
   const handleNoSell = (partialAnswers: Answers) => {
+    trackStep("pas_vendre");
     setAnswers(partialAnswers);
     setStage("noSell");
     if (typeof window !== "undefined") window.scrollTo(0, 0);
@@ -102,7 +107,7 @@ export default function Home() {
       <AnimatePresence mode="wait">
         {stage === "hero" && (
           <motion.div key="hero" className="relative z-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
-            <Hero onStart={() => setStage("form")} />
+            <Hero onStart={() => { trackStep("debut"); setStage("form"); }} />
           </motion.div>
         )}
         {stage === "form" && (

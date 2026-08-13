@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import MetaPixel from "@/components/MetaPixel";
 import Clarity from "@/components/Clarity";
@@ -37,6 +38,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MetaPixel />
         <Clarity />
         {children}
+        <Script
+          src="https://clarity-scanner.vercel.app/tracker.js"
+          data-project="prequalification-luis"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
