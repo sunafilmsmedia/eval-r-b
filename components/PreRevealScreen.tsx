@@ -53,7 +53,8 @@ export default function PreRevealScreen({ onContinue }: Props) {
           Ta réponse est prête.
         </h1>
         <p className="mt-5 text-base sm:text-lg text-slate-400 leading-relaxed text-balance max-w-md mx-auto">
-          Avant de voir la réponse, veux-tu recevoir une analyse gratuite de ta propriété ?
+          Entre tes informations pour débloquer ta réponse et recevoir ton analyse
+          complète, entièrement gratuite.
         </p>
 
         {/* Bouton primaire — option recommandée */}
@@ -78,10 +79,10 @@ export default function PreRevealScreen({ onContinue }: Props) {
           "
         >
           <span className="block font-medium text-base sm:text-lg">
-            Oui, je veux voir la réponse
+            Voir ma réponse
           </span>
-          <span className="block text-xs sm:text-sm text-[var(--color-brand-100)]/80 mt-1">
-            Reçois ton analyse par téléphone
+          <span className="block text-xs sm:text-sm text-white/70 mt-1">
+            Analyse complète et gratuite
           </span>
           <span className="absolute right-5 top-1/2 -translate-y-1/2 flex items-center justify-center w-5 h-5">
             {ready ? (
@@ -96,26 +97,6 @@ export default function PreRevealScreen({ onContinue }: Props) {
               </span>
             )}
           </span>
-        </motion.button>
-
-        {/* Bouton secondaire — petit, soft */}
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.7 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          onClick={() => handleClick("no")}
-          disabled={!ready}
-          className="
-            mt-6 mx-auto
-            text-xs sm:text-sm text-slate-500
-            hover:text-slate-300
-            transition-colors
-            underline underline-offset-4 decoration-white/15
-            block
-            disabled:cursor-wait
-          "
-        >
-          Non, je veux juste savoir si c&apos;est le bon moment
         </motion.button>
       </motion.div>
     </div>
