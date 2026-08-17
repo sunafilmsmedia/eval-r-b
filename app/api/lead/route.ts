@@ -16,6 +16,26 @@ function splitName(full: string): { firstName: string; lastName: string } {
   return { firstName: parts[0], lastName: parts.slice(1).join(" ") };
 }
 
+// Segmentation jour/nuit selon l'heure du Québec (America/Montreal).
+// Le fuseau IANA gère automatiquement l'heure avancée (été) et normale (hiver).
+//   Jour  : 8 h → 20 h  → periode "jour", lead_type "lead_jour"
+//   Nuit  : 20 h → 8 h  → periode "nuit", lead_type "lead_nuit"
+function quebecSegment(): { periode: "jour" | "nuit"; lead_type: "lead_jour" | "lead_nuit"; heureQuebec: number } {
+  const hourStr = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Montreal",
+    hour: "2-digit",
+    hour12: false,
+    hourCycle: "h23",
+  }).format(new Date());
+  const heureQuebec = parseInt(hourStr, 10);
+  const jour = heureQuebec >= 8 && heureQuebec < 20;
+  return {
+    periode: jour ? "jour" : "nuit",
+    lead_type: jour ? "lead_jour" : "lead_nuit",
+    heureQuebec,
+  };
+}
+
 export async function POST(req: Request) {
   let body: IncomingBody;
   try {
@@ -52,6 +72,9 @@ export async function POST(req: Request) {
   // Secteur de la liste → son nom ; sinon on garde le texte libre saisi.
   const regionName = REGIONS.find((r) => r.id === answers.region)?.name ?? answers.region ?? "";
 
+  // Segmentation jour/nuit (heure du Québec) pour le routage GHL.
+  const segment = quebecSegment();
+
   // Payload aplati pour mapping GHL direct + données brutes en complément.
   const payload = {
     source: "eval-r-b",
@@ -59,6 +82,11 @@ export async function POST(req: Request) {
 
     // Type de lead — permet à GHL de router via le workflow
     leadType,
+
+    // Segmentation horaire (heure du Québec, DST géré)
+    periode: segment.periode,       // "jour" | "nuit"
+    lead_type: segment.lead_type,   // "lead_jour" | "lead_nuit"
+    heureQuebec: segment.heureQuebec,
 
     // Contact
     firstName,
